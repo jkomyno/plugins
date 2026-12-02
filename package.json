@@ -6,7 +6,8 @@
   "description": "Agent plugins for pi, Codex, and Claude Code.",
   "pi": {
     "extensions": [
-      "./plugins/unfurl/.pi/extensions/unfurl.ts"
+      "./plugins/unfurl/.pi/extensions/unfurl.ts",
+      "./plugins/ledger/.pi/extensions/ledger.ts"
     ],
     "skills": [
       "./plugins/*/skills"

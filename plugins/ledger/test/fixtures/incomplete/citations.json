@@ -1,0 +1,10 @@
+{
+  "entries": [
+    { "key": "kaplan2020", "decision": "support" },
+    {
+      "key": "chen2021",
+      "decision": "reject",
+      "reason": "The abstract only promises results the paper never reports"
+    }
+  ]
+}

@@ -14,7 +14,30 @@
       "description": "Read every link the user pastes, before the model answers. X posts and threads, YouTube transcripts, arXiv papers, Reddit posts, GitHub repos and issues, Hugging Face cards, and blog posts, as Markdown with a citation URL.",
       "version": "0.1.0",
       "category": "productivity",
-      "tags": ["url", "markdown", "extraction", "x", "youtube", "arxiv", "ritaglio"]
+      "tags": [
+        "url",
+        "markdown",
+        "extraction",
+        "x",
+        "youtube",
+        "arxiv",
+        "ritaglio"
+      ]
+    },
+    {
+      "name": "ledger",
+      "source": "./plugins/ledger",
+      "description": "Nothing is cited until it is recorded. Keeps a ledger entry per citation, with the quote read and its locator, and refuses to end a turn while the draft cites something the ledger has not recorded.",
+      "version": "0.1.0",
+      "category": "research",
+      "tags": [
+        "citations",
+        "bibliography",
+        "ledger",
+        "research",
+        "latex",
+        "provenance"
+      ]
     }
   ]
 }

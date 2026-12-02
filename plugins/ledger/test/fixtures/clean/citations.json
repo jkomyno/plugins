@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "key": "vaswani2017",
+      "decision": "support",
+      "quote": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms",
+      "locator": "Abstract, page 1"
+    },
+    {
+      "key": "kaplan2020",
+      "decision": "rewrite",
+      "quote": "Loss scales as a power-law with model size, dataset size, and the amount of compute",
+      "locator": "Section 1, page 2"
+    },
+    {
+      "key": "shannon1948",
+      "decision": "reject",
+      "reason": "Not a scaling result, so it cannot support the cost claim"
+    }
+  ]
+}

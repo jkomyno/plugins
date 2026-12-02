@@ -13,6 +13,8 @@ pi install git:github.com/jkomyno/plugins
 npx skills add jkomyno/plugins --skill unfurl
 ```
 
+Add `ledger` in the same way (`claude plugin install ledger@jkomyno`, `codex plugin add ledger@jkomyno`, `npx skills add jkomyno/plugins --skill ledger`).
+
 Codex refuses hooks it has not reviewed. Run `/hooks` once, or pass `--dangerously-bypass-hook-trust` for a one-off command.
 
 Codex also needs Bun installed, because it does not install a plugin's dependencies. `unfurl` uses Bun there and Node everywhere else, which Claude Code and pi supply themselves.
@@ -24,6 +26,12 @@ Codex also needs Bun installed, because it does not install a plugin's dependenc
 Paste a tweet, a blog post, an arXiv paper, a YouTube video, a Reddit thread, a GitHub issue, or a Hugging Face card. The plugin extracts the document, puts it in front of the model with a citation URL, and the model answers from the real text.
 
 It covers what a generic fetcher cannot. Measured on a real run: a YouTube question answered from the transcript instead of a web search, at 5,801 tokens instead of 21,454.
+
+### [ledger](./plugins/ledger)
+
+Nothing is cited until it is recorded. Each cited work gets an entry with the quote you read and where you read it, and the draft cannot cite a key the ledger does not hold.
+
+A `Stop` hook (Claude Code, Codex) and an `agent_before_settle` extension (pi) block once with the missing keys. A repository with no ledger is left alone, so nothing changes until you adopt it. No dependencies, no network.
 
 ## Layout
 
@@ -37,6 +45,7 @@ Adding a plugin means adding a directory and one catalog entry. No build step, n
 
 ```sh
 cd plugins/unfurl && ./verify.sh
+cd plugins/ledger && ./verify.sh
 ```
 
 ## License

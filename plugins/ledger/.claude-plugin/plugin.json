@@ -1,0 +1,15 @@
+{
+  "name": "ledger",
+  "displayName": "Citation Ledger",
+  "version": "0.1.0",
+  "description": "Nothing is cited until it is recorded: a ledger entry per citation, with the quote and the locator.",
+  "author": {
+    "name": "Alberto Schiabel",
+    "url": "https://github.com/jkomyno"
+  },
+  "homepage": "https://github.com/jkomyno/plugins/tree/main/plugins/ledger",
+  "repository": "https://github.com/jkomyno/plugins",
+  "license": "MIT",
+  "keywords": ["citations", "bibliography", "ledger", "research", "latex", "provenance"],
+  "hooks": "./hooks/hooks.json"
+}
