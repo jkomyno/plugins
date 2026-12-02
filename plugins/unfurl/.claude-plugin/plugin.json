@@ -1,0 +1,15 @@
+{
+  "name": "unfurl",
+  "displayName": "Unfurl",
+  "version": "0.1.0",
+  "description": "Read every link the user pastes, before the model answers.",
+  "author": {
+    "name": "Alberto Schiabel",
+    "url": "https://github.com/jkomyno"
+  },
+  "homepage": "https://github.com/jkomyno/plugins/tree/main/plugins/unfurl",
+  "repository": "https://github.com/jkomyno/plugins",
+  "license": "MIT",
+  "keywords": ["url", "markdown", "extraction", "x", "youtube", "arxiv", "ritaglio"],
+  "hooks": "./hooks/hooks.json"
+}

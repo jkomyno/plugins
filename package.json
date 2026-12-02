@@ -1,0 +1,18 @@
+{
+  "name": "jkomyno-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent plugins for pi, Codex, and Claude Code.",
+  "pi": {
+    "extensions": [
+      "./plugins/unfurl/.pi/extensions/unfurl.ts"
+    ],
+    "skills": [
+      "./plugins/*/skills"
+    ]
+  },
+  "dependencies": {
+    "ritaglio": "0.2.0"
+  }
+}

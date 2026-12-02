@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT:-$CLAUDE_PLUGIN_ROOT}/hooks/run.sh\"",
+            "timeout": 30,
+            "statusMessage": "Reading pasted links"
+          }
+        ]
+      }
+    ]
+  }
+}

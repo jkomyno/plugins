@@ -1,0 +1,20 @@
+{
+  "name": "jkomyno",
+  "owner": {
+    "name": "Alberto Schiabel",
+    "url": "https://github.com/jkomyno"
+  },
+  "metadata": {
+    "description": "Plugins that remove a sentence you keep typing."
+  },
+  "plugins": [
+    {
+      "name": "unfurl",
+      "source": "./plugins/unfurl",
+      "description": "Read every link the user pastes, before the model answers. X posts and threads, YouTube transcripts, arXiv papers, Reddit posts, GitHub repos and issues, Hugging Face cards, and blog posts, as Markdown with a citation URL.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "tags": ["url", "markdown", "extraction", "x", "youtube", "arxiv", "ritaglio"]
+    }
+  ]
+}

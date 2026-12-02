@@ -1,0 +1,20 @@
+{
+  "name": "jkomyno",
+  "interface": {
+    "displayName": "jkomyno plugins"
+  },
+  "plugins": [
+    {
+      "name": "unfurl",
+      "source": {
+        "source": "local",
+        "path": "./plugins/unfurl"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
