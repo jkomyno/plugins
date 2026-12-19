@@ -1,6 +1,6 @@
 ---
 name: unfurl
-description: Read a link on demand. Extracts X posts and threads, blog posts, arXiv papers, YouTube transcripts, Reddit posts, GitHub repositories, issues and pull requests, and Hugging Face cards into clean Markdown with a citation URL. Use for `/unfurl <url>`, or when pasted links arrive without the hook.
+description: Read a link on demand. Extracts X posts, threads, and video transcripts, blog posts, arXiv papers with a PDF fallback when no HTML exists, YouTube transcripts, Reddit posts, Hacker News stories and comment threads, GitHub repositories, issues and pull requests, and Hugging Face cards into clean Markdown with a citation URL. A paywalled page that declares its title and description still yields them. Use for `/unfurl <url>`, or when pasted links arrive without the hook.
 ---
 
 # Unfurl a link
@@ -8,10 +8,10 @@ description: Read a link on demand. Extracts X posts and threads, blog posts, ar
 Read the link instead of guessing from its URL.
 
 ```sh
-npx -y ritaglio@latest <url> [<url>...]
+sh <plugin root>/hooks/run.sh <url> [<url>...]
 ```
 
-Resolve the command from the plugin root when the package is already installed in `node_modules`. It prints `# title`, `Source:`, `Cite:`, then the document as Markdown.
+The plugin root is two directories above this SKILL.md. In Claude Code it is `${CLAUDE_PLUGIN_ROOT}`. The command prints `## title`, `Source:`, `Cite:`, then the document as Markdown.
 
 - Answer from that output, not from the URL text or your memory of it.
 - Quote `Cite:` when you refer to the link.

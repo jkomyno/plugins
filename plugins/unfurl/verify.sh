@@ -89,6 +89,20 @@ case "$err" in
   *) check 'explains a missing runtime and exits 0' 0 ;;
 esac
 
+# 11. Given URL arguments, the hook entry prints Markdown for the manual path.
+out=$(sh hooks/run.sh 'https://news.ycombinator.com/item?id=8863' 2>/dev/null)
+case "$out" in
+  *'Source: hackernews'*'Cite:'*) check 'prints Markdown for URL arguments' 1 ;;
+  *) check 'prints Markdown for URL arguments' 0 ;;
+esac
+
+# 12. Two spellings of one document are read once.
+node -e '
+import("./lib/unfurl.mjs").then(async ({ readUrls }) => {
+  const out = await readUrls(["https://example.com/?utm_source=x", "https://example.com/"])
+  process.exit(out.match(/^## /gm)?.length === 1 ? 0 : 1)
+})' && check 'reads two spellings of one document once' 1 || check 'reads two spellings of one document once' 0
+
 echo
 echo "$pass passed, $fail failed"
 [ "$fail" = "0" ]

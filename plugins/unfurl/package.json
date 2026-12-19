@@ -5,6 +5,6 @@
   "type": "module",
   "description": "Read every link the user pastes, before the model answers.",
   "dependencies": {
-    "ritaglio": "0.2.0"
+    "ritaglio": "0.7.0"
   }
 }
