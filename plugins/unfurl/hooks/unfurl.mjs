@@ -1,9 +1,17 @@
 #!/usr/bin/env node
 // Hook adapter for Claude Code and Codex: hook payload on stdin, hook JSON on stdout.
 // Always exits 0 so extraction trouble never blocks the prompt.
-import { contextFor } from '../lib/unfurl.mjs'
+// Given URL arguments instead, it prints their Markdown, for the skill's manual path.
+import { contextFor, readUrls } from '../lib/unfurl.mjs'
 
 const DEADLINE_MS = 20_000
+
+const args = process.argv.slice(2)
+if (args.length > 0) {
+  const markdown = await readUrls(args)
+  await new Promise((resolve) => process.stdout.write(`${markdown}\n`, resolve))
+  process.exit(0)
+}
 
 function readStdin() {
   if (process.stdin.isTTY) return Promise.resolve('')

@@ -2,7 +2,7 @@
 
 Reads every link in a prompt before the model answers, so it stops guessing from the URL and stops falling back to a generic fetcher that returns a login wall.
 
-Handles X posts and threads, YouTube transcripts, arXiv papers, Reddit posts, GitHub repositories, issues and pull requests, Hugging Face cards, and ordinary blog posts. It prints Markdown with a citation URL, and it needs no API key.
+Handles X posts, threads, and video transcripts, YouTube transcripts, arXiv papers, Reddit posts, Hacker News stories and comment threads, GitHub repositories, issues and pull requests, Hugging Face cards, and ordinary blog posts. An arXiv paper without an HTML version is read from its PDF. A paywalled page that declares its title and description still yields them. It prints Markdown with a citation URL, and it needs no API key.
 
 ## Install
 
@@ -31,7 +31,7 @@ A hook fires when the prompt is submitted, finds every URL in it, extracts each 
 
 - Claude Code and Codex use `UserPromptSubmit`, configured in `hooks/hooks.json`, which calls `hooks/run.sh`.
 - pi uses an extension on the `input` event, in `.pi/extensions/unfurl.ts`.
-- `skills/unfurl/SKILL.md` is the manual path, for `/unfurl <url>` or where hooks are not trusted.
+- `skills/unfurl/SKILL.md` is the manual path, for `/unfurl <url>` or where hooks are not trusted. It runs `hooks/run.sh <url>`, which prints the Markdown.
 
 `lib/unfurl.mjs` holds the one copy of URL detection, extraction, caching, and formatting. Both adapters call it.
 
@@ -39,9 +39,9 @@ A skill alone was measured at 2 correct loads in 6 runs when a generic fetch too
 
 ## Settings
 
-Extraction takes `timeoutMs`, default 20 seconds, and `maxCharsPerDoc`, default 100,000. Results are cached per URL for the life of the process.
+Extraction takes `timeoutMs`, default 20 seconds, and `maxCharsPerDoc`, default 100,000. Results are cached per document for the life of the process. Two spellings of one document, such as an arXiv abstract and its PDF, are read once.
 
-GitHub, Hugging Face, and Reddit work anonymously. Set `GH_TOKEN`, `HF_TOKEN`, or `REDDIT_ACCESS_TOKEN` in the environment to raise rate limits.
+GitHub, Hugging Face, and Reddit work anonymously. Set `GH_TOKEN` or `GITHUB_TOKEN`, `HF_TOKEN`, or `REDDIT_ACCESS_TOKEN` in the environment to raise rate limits.
 
 ## Verify
 
